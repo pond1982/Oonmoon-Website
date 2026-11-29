@@ -34,11 +34,11 @@
     "explore": "Meet the stories",
     "featuresLink": "Explore the features",
     "screenCaption": "A real Oonmoon story view • landscape simulator capture",
-    "readerAlt": "Oonmoon’s English Little Red Riding Hood reader, showing the forest path, characters, narration caption and reading controls",
+    "readerAlt": "Oonmoon’s English Three Little Pigs page in the paper pop-up world: three paper pigs and a child character standing in a meadow, with the narration caption and reading controls",
     "campTitle": "Everyone’s here for storytime.",
     "campText": "Ten familiar tales. One moonlit gathering.",
     "campAlt": "A character from",
-    "shelfAlt": "Oonmoon’s landscape bookshelf with all ten classic story covers",
+    "shelfAlt": "Oonmoon’s landscape library, a row of story covers you swipe through, with The Three Little Pigs in front",
     "dressingAlt": "Oonmoon’s landscape character selection screen with appearance and skin tone options",
     "featureHeading": "Make room for a little wonder.",
     "featureIntro": "A storybook made for reading, listening and exploring together.",
@@ -48,8 +48,8 @@
         "Listen to recorded English, Thai or Mandarin narration and read along with the story text. One tap on the flag switches language."
       ],
       [
-        "A pop-up book in 3D",
-        "Turn on Pop-up and every page stands up like a real pop-up book, folding flat and springing open as you turn it."
+        "A paper pop-up world",
+        "Turn on Pop-up and the whole story becomes one paper world. The camera travels to each new scene as the narration ends, and the paper characters unfold as you arrive."
       ],
       [
         "A character of their own",
@@ -174,11 +174,11 @@
     "explore": "พบกับนิทาน",
     "featuresLink": "สำรวจฟีเจอร์",
     "screenCaption": "ภาพจริงจากหน้าที่อ่านนิทานใน Oonmoon • ภาพแนวนอนจาก Simulator",
-    "readerAlt": "หน้าที่อ่านหนูน้อยหมวกแดงภาษาไทยใน Oonmoon เป็นภาพแนวนอน แสดงทางเดินในป่า ตัวละคร ข้อความบรรยาย และปุ่มควบคุม",
+    "readerAlt": "หน้านิทานหมูน้อยสามตัวภาษาไทยในโลกกระดาษป๊อปอัปของ Oonmoon แสดงหมูกระดาษสามตัวในทุ่งหญ้า พร้อมคำบรรยายและปุ่มควบคุมการอ่าน",
     "campTitle": "ทุกคนมาพร้อมหน้า ถึงเวลาเล่านิทานแล้ว",
     "campText": "นิทานคุ้นเคยสิบเรื่อง มาพบกันใต้แสงจันทร์",
     "campAlt": "ตัวละครจากเรื่อง",
-    "shelfAlt": "ชั้นหนังสือ Oonmoon ในแนวนอน แสดงปกนิทานคลาสสิกทั้งสิบเรื่อง",
+    "shelfAlt": "ห้องสมุดนิทาน Oonmoon ในแนวนอน เป็นแถวปกนิทานที่ปัดเลื่อนได้ โดยมีหมูน้อยสามตัวอยู่ด้านหน้า",
     "dressingAlt": "หน้าเลือกตัวละครใน Oonmoon เป็นภาพแนวนอน มีตัวเลือกรูปลักษณ์และสีผิว",
     "featureHeading": "เติมความมหัศจรรย์ให้ช่วงเวลาเล่านิทาน",
     "featureIntro": "หนังสือนิทานสำหรับอ่าน ฟัง และสำรวจไปด้วยกัน",
@@ -188,8 +188,8 @@
         "ฟังเสียงบรรยายภาษาไทย อังกฤษ หรือจีนกลางที่บันทึกไว้ และอ่านตามข้อความในนิทาน แตะธงครั้งเดียวเพื่อเปลี่ยนภาษา"
       ],
       [
-        "หนังสือป๊อปอัปสามมิติ",
-        "เปิดโหมดป๊อปอัป แล้วทุกหน้าจะตั้งขึ้นเหมือนหนังสือป๊อปอัปจริง พับราบและกางขึ้นใหม่เมื่อพลิกหน้า"
+        "โลกกระดาษป๊อปอัป",
+        "เปิดโหมดป๊อปอัป แล้วนิทานทั้งเรื่องจะกลายเป็นโลกกระดาษหนึ่งเดียว กล้องจะเคลื่อนไปยังฉากถัดไปเมื่อเสียงบรรยายจบ และตัวละครกระดาษจะกางออกเมื่อไปถึง"
       ],
       [
         "เลือกตัวละครในแบบของตัวเอง",

@@ -66,6 +66,10 @@
       {
         "question": "How do I restore purchases or clear local choices?",
         "answer": "Open the grown-ups area and complete the parental gate. Full library & restore purchases includes Restore Purchases, which checks with Apple and may request Apple Account authentication. Delete character & local choices clears saved device choices and bookmarks, while Apple purchase history remains separate. For help with access, deletion or privacy questions, email pondd.me@gmail.com; do not send passwords or payment details."
+      },
+      {
+        "question": "Why does Oonmoon ask if I enjoy the app?",
+        "answer": "After a few visits, Oonmoon may now and then ask on the bookshelf whether you enjoy the app. If you tap Yes, rate it, a grown-up completes the parental gate and Apple’s own rating sheet appears, where you can choose stars and write a review. Apple decides whether its sheet is shown. If you tap No thanks, Oonmoon will not ask again for a month, and after a yes it stops asking. You can also rate Oonmoon at any time from Rate Oonmoon on the App Store in the grown-ups area."
       }
     ]
   },
@@ -136,6 +140,10 @@
       {
         "question": "กู้คืนการซื้อหรือลบตัวเลือกในอุปกรณ์อย่างไร?",
         "answer": "เปิดเมนูสำหรับผู้ใหญ่และตอบคำถามยืนยัน เมนู คลังนิทานและกู้คืนการซื้อ มีตัวเลือก กู้คืนการซื้อ ซึ่งตรวจสอบกับ Apple และอาจขอให้ยืนยันบัญชี Apple ส่วน ลบตัวละครและตัวเลือกในอุปกรณ์ จะลบตัวเลือกที่บันทึกไว้และหน้าที่อ่านค้างไว้ในอุปกรณ์ โดยประวัติการซื้อของ Apple เป็นข้อมูลอีกส่วนหนึ่ง หากต้องการความช่วยเหลือเรื่องสิทธิ์อ่าน การลบข้อมูล หรือความเป็นส่วนตัว ติดต่อ pondd.me@gmail.com โดยไม่ส่งรหัสผ่านหรือรายละเอียดการชำระเงิน"
+      },
+      {
+        "question": "ทำไมอุ่นมูนถามว่าชอบแอปไหม",
+        "answer": "หลังจากเปิดแอปมาสักระยะ อุ่นมูนอาจถามบนชั้นหนังสือเป็นครั้งคราวว่าชอบแอปไหม ถ้ากด ใช่ ให้คะแนน ผู้ใหญ่จะผ่านด่านผู้ปกครองก่อน แล้วหน้าต่างให้คะแนนของ Apple จะปรากฏขึ้นให้เลือกดาวและเขียนรีวิว โดย Apple เป็นผู้ตัดสินว่าจะแสดงหน้าต่างนี้หรือไม่ ถ้ากด ไม่ใช่ตอนนี้ อุ่นมูนจะไม่ถามอีกเป็นเวลาหนึ่งเดือน และเมื่อตอบใช่แล้วจะไม่ถามอีก นอกจากนี้ยังให้คะแนนได้ทุกเมื่อจาก ให้คะแนนอุ่นมูนใน App Store ในส่วนของผู้ใหญ่"
       }
     ]
   }
