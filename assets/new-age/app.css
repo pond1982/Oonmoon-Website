@@ -16,3 +16,11 @@ main{max-width:none;padding:0;margin:0}main>.wrap{max-width:1140px}.masthead,.sc
 .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.video-card{display:block;text-decoration:none;color:var(--app-ink);background:var(--app-paper);border-radius:18px;overflow:hidden;transition:transform .15s ease}.video-card:hover,.video-card:focus-visible{transform:translateY(-3px)}.video-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.video-title{display:block;font:700 1.15rem system-ui;padding:16px 18px 2px}.video-meta{display:block;color:var(--app-accent);padding:0 18px 18px;font-size:.95rem}.videos .library-note{margin-top:28px}
 @media(max-width:800px){.video-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.video-card{transition:none}}
+
+/* Keep the full portrait film visible on wide screens and in the iPad reader. */
+.hero-screen.campaign-media { padding: 0 1rem; background: transparent; }
+.campaign-media::before { display: none; }
+.bedtime-player { width: min(100%, 18rem); margin: 0 auto; scroll-margin-top: 5rem; }
+.bedtime-player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 1rem; background: #17161f; box-shadow: 0 .75rem 2rem #251b2624; }
+.bedtime-player figcaption { font-size: .9rem; line-height: 1.5; margin-top: .6rem; }
+@media (max-width: 800px) { .hero-screen.campaign-media { margin-top: 1.5rem; } }

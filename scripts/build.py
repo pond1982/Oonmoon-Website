@@ -36,7 +36,7 @@ def render(config):
         switch=''.join(f'<a href="{rel(source,l+"/"+page)}" lang="{l}" hreflang="{l}" data-language="{l}"'+(' aria-current="page"' if l==lang and not gateway else '')+f'>{label}</a>' for l,label in [('en','EN'),('th','ไทย')])
         return f'''<a class="skip" href="#main">{d['skip']}</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="{rel(source,lang)}"><img src="{rel(source,'assets/favicon.png')}" width="38" height="38" alt="">Oonmoon</a><nav class="nav" aria-label="{'Main navigation' if lang=='en' else 'เมนูหลัก'}">{nav}</nav><nav class="language-switch" aria-label="{'Language' if lang=='en' else 'ภาษา'}">{switch}</nav></div></header>'''
     def store_link(lang):
-        return 'https://apps.apple.com/' + ('th' if lang == 'th' else 'us') + '/app/oonmoon-bedtime-stories/id6821338637'
+        return 'https://apps.apple.com/' + ('th' if lang == 'th' else 'us') + '/app/oonmoon-bedtime-stories/id6821338637?pt=354220&amp;ct=website-bedtime-' + lang + '&amp;mt=8'
 
     def footer(lang,source):
         d=content[lang]
@@ -57,6 +57,12 @@ def render(config):
     def panorama(lang,source):
         alt="Moonlit paper forest with a crescent moon and glowing campfire" if lang=="en" else "ป่ากระดาษใต้แสงจันทร์ พร้อมพระจันทร์เสี้ยวและกองไฟ"
         return f'<figure class="panorama"><img src="{rel(source,"assets/forest-small.jpg")}" width="1000" height="435" alt="{alt}" loading="lazy" decoding="async"></figure>'
+    def bedtime_player(source, lang):
+        caption = 'ลูกหมูสามตัว · เสียงภาษาไทย · 3 นาที 28 วินาที' if lang == 'th' else 'The Three Little Pigs · Thai audio · 3 min 28 sec'
+        poster = rel(source, 'assets/bedtime/story-poster.jpg')
+        video = rel(source, 'assets/bedtime/three-little-pigs-th.mp4')
+        return f'<figure class="bedtime-player" id="bedtime-story"><video controls playsinline preload="none" width="720" height="1280" aria-label="{caption}" poster="{poster}"><source src="{video}" type="video/mp4"><a href="{video}">{caption}</a></video><figcaption>{caption}</figcaption></figure>'
+
     def camp(lang,source):
         d=content[lang]
         figures=''.join(f'<img src="{rel(source,"assets/"+stem+".png")}" {imgdim(stem+".png")} alt="{e(d["campAlt"]+" "+d["storyTitles"][BOOKS.index(stem.split("-")[0])])}" decoding="async" loading="lazy">' for stem in COMPANIONS)
@@ -72,7 +78,7 @@ def render(config):
             source=lang+('/'+page if page else '')
             prefix=f'<main id="main">'
             if not page:
-                body=f'''<section class="scene masthead"><div class="wrap hero-grid row gx-5 align-items-center"><div class="hero-copy"><p class="eyebrow">{d['eyebrow']}</p><span class="status">{d['status']}</span><h1>{d['hero'][0]}<br>{d['hero'][1]}</h1><p class="intro">{d['intro']}</p><div class="actions"><a class="button" href="{store_link(lang)}">{"ดาวน์โหลดบน App Store" if lang=="th" else "Download on the App Store"} ↗</a><a class="button" href="{rel(source,lang+'/stories')}">{d['explore']} →</a><a class="text-link" href="{rel(source,lang+'/features')}">{d['featuresLink']}</a></div></div><div class="hero-screen">{screen(source,'reader-'+lang,d['readerAlt'],d['screenCaption'],True)}</div></div>{panorama(lang,source)}{camp(lang,source)}</section>
+                body=f'''<section class="scene masthead"><div class="wrap hero-grid row gx-5 align-items-center"><div class="hero-copy"><p class="eyebrow">{d['eyebrow']}</p><span class="status">{d['status']}</span><h1>{' '.join(d['hero']).strip()}</h1><p class="intro">{d['intro']}</p><div class="actions"><a class="button" href="{store_link(lang)}">{"ดาวน์โหลดบน App Store" if lang=="th" else "Download on the App Store"} ↗</a><a class="button" href="{rel(source,lang+'/stories')}">{d['explore']} →</a><a class="text-link" href="{rel(source,lang+'/features')}">{d['featuresLink']}</a></div></div><div class="hero-screen campaign-media">{bedtime_player(source,lang)}</div></div>{panorama(lang,source)}{camp(lang,source)}</section>
 <section class="paper"><div class="wrap"><div class="section-heading"><h2>{d['featureHeading']}</h2><p>{d['featureIntro']}</p></div>{cards(lang,3)}</div></section>
 <section class="forest-section"><div class="wrap split"><div><h2>{d['libraryHeading']}</h2><p>{d['libraryIntro']}</p><div class="actions"><a class="button" href="{rel(source,lang+'/stories')}">{d['explore']} →</a></div></div>{screen(source,'shelf-en',d['shelfAlt'])}</div></section>{duo(lang)}'''
             else:
@@ -96,7 +102,7 @@ def render(config):
             directory=ROOT/source;directory.mkdir(parents=True,exist_ok=True)
             (directory/'index.html').write_text(head(lang,page,source,d['titles'][i],d['descriptions'][i])+header(lang,page,source)+prefix+body+'</main>'+footer(lang,source)+'</body></html>',encoding='utf-8')
     d=content['en'];source=''
-    gateway=f'''<main id="main"><section class="scene gateway-scene masthead"><div class="wrap hero-grid row gx-5 align-items-center"><div class="hero-copy"><p class="eyebrow">Read together · <span lang="th">อ่านด้วยกัน</span></p><span class="status">Available now · <span lang="th">ดาวน์โหลดได้แล้ว</span></span><h1>Little stories.<br>Big wonder.</h1><p class="intro">Ten familiar tales, English, Thai and Mandarin narration, and a little world to explore together.</p><p class="gateway-intro-th" lang="th">นิทานคุ้นเคยสิบเรื่อง พร้อมเสียงบรรยายภาษาไทย อังกฤษ และจีนกลาง และโลกเล็ก ๆ ให้สำรวจด้วยกัน</p><div class="gateway-card" data-language-gateway><h2>Choose your language · <span lang="th">เลือกภาษา</span></h2><div class="gateway-languages"><a href="en/" lang="en" hreflang="en" data-language="en" class="is-preferred">English</a><a href="th/" lang="th" hreflang="th" data-language="th">ไทย</a></div><a class="button" href="en/" data-continue>Continue in English →</a><p class="note" data-preference-note>English is the fallback. You can change language on every page.</p></div></div><div class="hero-screen">{screen(source,'reader-en',d['readerAlt'],d['screenCaption'],True)}</div></div>{panorama('en',source)}{camp('en',source)}</section></main>'''
+    gateway=f'''<main id="main"><section class="scene gateway-scene masthead"><div class="wrap hero-grid row gx-5 align-items-center"><div class="hero-copy"><p class="eyebrow">Read together · <span lang="th">อ่านด้วยกัน</span></p><span class="status">Available now · <span lang="th">ดาวน์โหลดได้แล้ว</span></span><h1>{d['titles'][0].split(' · ')[-1]}</h1><p class="intro">{d['intro']}</p><p class="gateway-intro-th" lang="th">คืนนี้อ่านนิทานฟรีด้วยกัน 3 เรื่อง · ฟังภาษาไทย อังกฤษ หรือจีนกลาง</p><div class="gateway-card" data-language-gateway><h2>Choose your language · <span lang="th">เลือกภาษา</span></h2><div class="gateway-languages"><a href="en/" lang="en" hreflang="en" data-language="en" class="is-preferred">English</a><a href="th/" lang="th" hreflang="th" data-language="th">ไทย</a></div><a class="button" href="en/" data-continue>Continue in English →</a><p class="note" data-preference-note>English is the fallback. You can change language on every page.</p></div></div><div class="hero-screen campaign-media">{bedtime_player(source,"en")}</div></div>{panorama('en',source)}{camp('en',source)}</section></main>'''
     (ROOT/'index.html').write_text(head('en','','','Oonmoon — Thai & English storytime','Choose English or Thai and discover Oonmoon’s ten classic stories, narration in three languages, a paper pop-up world and character choices. Available on the App Store.',True)+header('en','','',True)+gateway+footer('en','')+'</body></html>')
     urls=['']+[l+'/'+(p+'/' if p else '') for l in ['en','th'] for p in PAGES]
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{xml_escape(absolute(u))}</loc></url>\n' for u in urls)+'</urlset>\n'
